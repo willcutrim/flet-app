@@ -14,6 +14,13 @@ class AuthService:
         email = (email or "").strip()
         password = (password or "").strip()
 
+        if email and "@" not in email:
+            return {
+                "success": False,
+                "error": "Informe um email valido.",
+                "user": None,
+            }
+
         if not email or not password:
             return {
                 "success": False,
