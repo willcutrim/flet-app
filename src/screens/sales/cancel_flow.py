@@ -5,6 +5,7 @@ from core.permissions import can_cancel_sale, current_user_name
 from core.theme import (
     theme_color,
     BORDER_RADIUS_MD,
+    viewport_width,
 )
 from models.dto.sale_dto import SaleDTO
 from state.sales_state import sales_state
@@ -62,7 +63,7 @@ def open_cancel_sale_dialog(page: ft.Page, sale: SaleDTO, on_success=None):
         title="Cancelar venda",
         content=ft.Column(
             tight=True,
-            width=420,
+            width=420 if viewport_width(page) >= 520 else None,
             spacing=12,
             controls=[reason_field, error_text],
         ),

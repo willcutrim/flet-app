@@ -3,6 +3,7 @@ import flet as ft
 from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.toast_message import show_toast
+from components.layout.page_container import ResponsiveActionRow, ResponsiveFieldRow
 from components.layout.page_header import PageHeader
 from core.routes import CUSTOMERS_ROUTE, navigate
 from core.theme import (
@@ -104,12 +105,13 @@ def CustomerFormScreen(page: ft.Page, customer: CustomerDTO | None = None) -> ft
                 title="Dados do cliente",
                 subtitle="Campos marcados com * sao obrigatorios.",
                 content=[
-                    _field_row(name_field, phone_field),
-                    _field_row(email_field, document_field),
-                    _field_row(birth_date_field, active_switch),
+                    ResponsiveFieldRow(page, name_field, phone_field),
+                    ResponsiveFieldRow(page, email_field, document_field),
+                    ResponsiveFieldRow(page, birth_date_field, active_switch),
                     notes_field,
                     status_text,
                     _actions(
+                        page,
                         on_save=handle_save,
                         on_cancel=lambda _: navigate(page, CUSTOMERS_ROUTE),
                     ),
@@ -178,32 +180,19 @@ def _date_field(label: str, page: ft.Page) -> ft.TextField:
     )
 
 
-def _field_row(left: ft.Control, right: ft.Control) -> ft.Control:
-    return ft.Row(
-        spacing=16,
-        controls=[
-            ft.Container(expand=True, content=left),
-            ft.Container(expand=True, content=right),
-        ],
-    )
-
-
-def _actions(on_save, on_cancel) -> ft.Control:
-    return ft.Row(
-        spacing=12,
-        alignment=ft.MainAxisAlignment.END,
-        controls=[
-            ft.Button(
-                content="Cancelar",
-                height=44,
-                color=theme_color("text_primary"),
-                style=ft.ButtonStyle(
-                    shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
-                ),
-                on_click=on_cancel,
+def _actions(page: ft.Page, on_save, on_cancel) -> ft.Control:
+    return ResponsiveActionRow(
+        page,
+        ft.Button(
+            content="Cancelar",
+            height=44,
+            color=theme_color("text_primary"),
+            style=ft.ButtonStyle(
+                shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
             ),
-            PrimaryButton("Salvar cliente", icon=ft.Icons.SAVE, on_click=on_save),
-        ],
+            on_click=on_cancel,
+        ),
+        PrimaryButton("Salvar cliente", icon=ft.Icons.SAVE, on_click=on_save),
     )
 
 

@@ -3,7 +3,9 @@ import flet as ft
 from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.empty_state import EmptyState
+from components.layout.page_container import ResponsiveInfoRow
 from components.layout.page_header import PageHeader
+from components.tables.data_table import DataTableViewport
 from core.routes import SALES_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -56,10 +58,10 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
     cancellation_card = SectionCard(
         title="Cancelamento",
         content=[
-            _info_control_row("Motivo", cancellation_reason_value),
-            _info_control_row("Cancelado por", canceled_by_value),
-            _info_control_row("Autorizado por", authorized_by_value),
-            _info_control_row("Cancelado em", canceled_at_value),
+            _info_control_row(page, "Motivo", cancellation_reason_value),
+            _info_control_row(page, "Cancelado por", canceled_by_value),
+            _info_control_row(page, "Autorizado por", authorized_by_value),
+            _info_control_row(page, "Cancelado em", canceled_at_value),
         ],
     )
     cancellation_card.visible = sale.status == "cancelada"
@@ -108,14 +110,14 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
             SectionCard(
                 title="Dados da venda",
                 content=[
-                    _info_row("Cliente", sale.customer),
-                    _info_row("Operador", sale.operator),
-                    _info_row("Data", sale.date),
-                    _info_row("Quantidade de itens", str(sale.items_count)),
-                    _info_row("Valor total", _format_money(sale.total)),
-                    _info_row("Forma de pagamento", sale.payment_method),
-                    _info_row("Caixa", sale.cash_register_code or "-"),
-                    _info_control_row("Status", status_value),
+                    _info_row(page, "Cliente", sale.customer),
+                    _info_row(page, "Operador", sale.operator),
+                    _info_row(page, "Data", sale.date),
+                    _info_row(page, "Quantidade de itens", str(sale.items_count)),
+                    _info_row(page, "Valor total", _format_money(sale.total)),
+                    _info_row(page, "Forma de pagamento", sale.payment_method),
+                    _info_row(page, "Caixa", sale.cash_register_code or "-"),
+                    _info_control_row(page, "Status", status_value),
                     status_text,
                 ],
             ),
@@ -123,28 +125,33 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
             SectionCard(
                 title="Itens da venda",
                 content=[
-                    _items_header(),
-                    *[_item_row(item) for item in sale.items],
+                    DataTableViewport(
+                        page,
+                        ft.Column(
+                            spacing=8,
+                            controls=[
+                                _items_header(),
+                                *[_item_row(item) for item in sale.items],
+                            ],
+                        ),
+                        min_width=640,
+                    ),
                 ],
             ),
         ],
     )
 
 
-def _info_row(label: str, value: str) -> ft.Control:
+def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
     return _info_control_row(
+        page,
         label,
         ft.Text(value, size=14, weight=ft.FontWeight.W_600, color=theme_color("text_primary")),
     )
 
 
-def _info_control_row(label: str, value_control: ft.Control) -> ft.Control:
-    return ft.Row(
-        controls=[
-            ft.Container(width=180, content=ft.Text(label, size=13, color=theme_color("text_muted"))),
-            value_control,
-        ],
-    )
+def _info_control_row(page: ft.Page, label: str, value_control: ft.Control) -> ft.Control:
+    return ResponsiveInfoRow(page, label, value_control)
 
 
 def _items_header() -> ft.Control:

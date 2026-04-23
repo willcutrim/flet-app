@@ -76,6 +76,16 @@ class CustomerState:
         except ApiClientError as exc:
             return {"success": False, "customer": None, "error": exc.message}
 
+    def activate_customer(self, customer_id):
+        try:
+            customer = customer_service.activate_customer(customer_id)
+            self._upsert(customer)
+            self.last_error = None
+            self.using_fallback = False
+            return {"success": True, "customer": customer, "error": None}
+        except ApiClientError as exc:
+            return {"success": False, "customer": None, "error": exc.message}
+
     def _find_local(self, customer_id):
         normalized_id = str(customer_id)
         for customer in self.customers:

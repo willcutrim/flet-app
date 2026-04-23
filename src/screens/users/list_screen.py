@@ -6,6 +6,7 @@ from components.feedback.empty_state import EmptyState
 from components.feedback.toast_message import show_toast
 from components.fields.search_field import SearchField
 from components.layout.page_header import PageHeader
+from components.tables.data_table import DataTableViewport
 from core.routes import USER_DETAIL_ROUTE, USER_EDIT_ROUTE, USER_FORM_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -65,7 +66,7 @@ def UserListScreen(page: ft.Page) -> ft.Control:
             SectionCard(
                 title="Lista de usuarios",
                 subtitle="Usuarios carregados da API conforme permissao do perfil.",
-                content=user_rows,
+                content=DataTableViewport(page, user_rows, min_width=980),
             ),
         ],
     )

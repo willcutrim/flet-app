@@ -3,6 +3,7 @@ import flet as ft
 from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.toast_message import show_toast
+from components.layout.page_container import ResponsiveActionRow, ResponsiveInfoRow
 from components.layout.page_header import PageHeader
 from core.routes import CASH_REGISTER_HISTORY_ROUTE, navigate
 from core.theme import (
@@ -183,48 +184,42 @@ def _open_cash_register_view(page: ft.Page, on_close) -> ft.Control:
         title=f"Caixa {cash_register.code}",
         subtitle="Caixa aberto e pronto para registrar vendas.",
         content=[
-            _info_row("Operador", cash_register.operator),
-            _info_row("Abertura", cash_register.opened_at),
-            _info_row("Valor inicial", _format_money(summary["initial_amount"])),
-            _info_row("Total vendido", _format_money(summary["total_sold"])),
-            _info_row("Quantidade de vendas", str(summary["sales_count"])),
-            _info_row("Total final estimado", _format_money(summary["final_amount"])),
-            _info_row("Status", cash_register.status.capitalize()),
+            _info_row(page, "Operador", cash_register.operator),
+            _info_row(page, "Abertura", cash_register.opened_at),
+            _info_row(page, "Valor inicial", _format_money(summary["initial_amount"])),
+            _info_row(page, "Total vendido", _format_money(summary["total_sold"])),
+            _info_row(page, "Quantidade de vendas", str(summary["sales_count"])),
+            _info_row(page, "Total final estimado", _format_money(summary["final_amount"])),
+            _info_row(page, "Status", cash_register.status.capitalize()),
             amount_reported_field,
             notes_field,
-            ft.Row(
-                alignment=ft.MainAxisAlignment.END,
-                controls=[
-                    ft.Button(
-                        content="Fechar caixa",
-                        height=44,
-                        bgcolor=theme_color("error"),
-                        color=theme_color("on_error"),
-                        style=ft.ButtonStyle(
-                            shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
-                        ),
-                        on_click=lambda _: on_close(amount_reported_field, notes_field),
-                    )
-                ],
+            ResponsiveActionRow(
+                page,
+                ft.Button(
+                    content="Fechar caixa",
+                    height=44,
+                    bgcolor=theme_color("error"),
+                    color=theme_color("on_error"),
+                    style=ft.ButtonStyle(
+                        shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
+                    ),
+                    on_click=lambda _: on_close(amount_reported_field, notes_field),
+                ),
             ),
         ],
     )
 
 
-def _info_row(label: str, value: str) -> ft.Control:
-    return ft.Row(
-        controls=[
-            ft.Container(
-                width=180,
-                content=ft.Text(label, size=13, color=theme_color("text_muted")),
-            ),
-            ft.Text(
-                value,
-                size=14,
-                weight=ft.FontWeight.W_600,
-                color=theme_color("text_primary"),
-            ),
-        ],
+def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
+    return ResponsiveInfoRow(
+        page,
+        label,
+        ft.Text(
+            value,
+            size=14,
+            weight=ft.FontWeight.W_600,
+            color=theme_color("text_primary"),
+        ),
     )
 
 

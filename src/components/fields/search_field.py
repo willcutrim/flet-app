@@ -9,7 +9,6 @@ def SearchField(
 ) -> ft.Control:
     return ft.TextField(
         height=44,
-        width=320,
         hint_text=hint_text,
         prefix_icon=ft.Icons.SEARCH,
         border_radius=BORDER_RADIUS_MD,

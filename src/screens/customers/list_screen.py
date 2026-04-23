@@ -6,6 +6,7 @@ from components.feedback.empty_state import EmptyState
 from components.feedback.toast_message import show_toast
 from components.fields.search_field import SearchField
 from components.layout.page_header import PageHeader
+from components.tables.data_table import DataTableViewport
 from core.routes import (
     CUSTOMER_DETAIL_ROUTE,
     CUSTOMER_EDIT_ROUTE,
@@ -70,7 +71,7 @@ def CustomerListScreen(page: ft.Page) -> ft.Control:
             SectionCard(
                 title="Lista de clientes",
                 subtitle="Clientes carregados da API. Fallback local temporario se a API estiver indisponivel.",
-                content=customer_rows,
+                content=DataTableViewport(page, customer_rows, min_width=960),
             ),
         ],
     )
@@ -107,6 +108,17 @@ def _customer_row(page: ft.Page, customer: CustomerDTO, refresh_customers) -> ft
         show_toast(page, "Cliente inativado com sucesso.", "warning")
         page.update()
 
+    def activate(_):
+        result = customer_state.activate_customer(customer.id)
+        if not result["success"]:
+            show_toast(page, result["error"], "error")
+            page.update()
+            return
+
+        refresh_customers()
+        show_toast(page, "Cliente ativado com sucesso.", "success")
+        page.update()
+
     return ft.Container(
         padding=ft.padding.symmetric(horizontal=14, vertical=12),
         border_radius=BORDER_RADIUS_MD,
@@ -138,10 +150,9 @@ def _customer_row(page: ft.Page, customer: CustomerDTO, refresh_customers) -> ft
                                 ),
                             ),
                             _action_button(
-                                "Inativar" if customer.active else "Inativo",
-                                inactivate,
-                                color=theme_color("error"),
-                                disabled=not customer.active,
+                                "Inativar" if customer.active else "Ativar",
+                                inactivate if customer.active else activate,
+                                color=theme_color("error") if customer.active else theme_color("success"),
                             ),
                         ],
                     ),

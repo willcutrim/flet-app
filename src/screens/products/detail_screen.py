@@ -3,6 +3,7 @@ import flet as ft
 from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.empty_state import EmptyState
+from components.layout.page_container import ResponsiveInfoRow
 from components.layout.page_header import PageHeader
 from core.routes import PRODUCT_EDIT_ROUTE, PRODUCTS_ROUTE, navigate
 from core.theme import theme_color
@@ -45,14 +46,14 @@ def ProductDetailScreen(page: ft.Page, product: ProductDTO | None) -> ft.Control
             SectionCard(
                 title="Informacoes comerciais",
                 content=[
-                    _info_row("SKU", product.sku),
-                    _info_row("Categoria", product.category),
-                    _info_row("Preco de venda", _format_money(product.sale_price)),
-                    _info_row("Preco de custo", _format_money(product.cost_price)),
-                    _info_row("Estoque", str(product.stock)),
-                    _info_row("Unidade", product.unit),
-                    _info_row("Alerta de estoque", _stock_label(product.stock)),
-                    _info_row("Status", "Ativo" if product.active else "Inativo"),
+                    _info_row(page, "SKU", product.sku),
+                    _info_row(page, "Categoria", product.category),
+                    _info_row(page, "Preco de venda", _format_money(product.sale_price)),
+                    _info_row(page, "Preco de custo", _format_money(product.cost_price)),
+                    _info_row(page, "Estoque", str(product.stock)),
+                    _info_row(page, "Unidade", product.unit),
+                    _info_row(page, "Alerta de estoque", _stock_label(product.stock)),
+                    _info_row(page, "Status", "Ativo" if product.active else "Inativo"),
                 ],
             ),
             SectionCard(
@@ -67,20 +68,16 @@ def ProductDetailScreen(page: ft.Page, product: ProductDTO | None) -> ft.Control
     )
 
 
-def _info_row(label: str, value: str) -> ft.Control:
-    return ft.Row(
-        controls=[
-            ft.Container(
-                width=180,
-                content=ft.Text(label, size=13, color=theme_color("text_muted")),
-            ),
-            ft.Text(
-                value,
-                size=14,
-                weight=ft.FontWeight.W_600,
-                color=theme_color("text_primary"),
-            ),
-        ],
+def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
+    return ResponsiveInfoRow(
+        page,
+        label,
+        ft.Text(
+            value,
+            size=14,
+            weight=ft.FontWeight.W_600,
+            color=theme_color("text_primary"),
+        ),
     )
 
 

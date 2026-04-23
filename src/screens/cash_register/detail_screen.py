@@ -4,6 +4,7 @@ from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.cards.stat_card import StatCard
 from components.feedback.empty_state import EmptyState
+from components.layout.page_container import ResponsiveInfoRow
 from components.layout.page_header import PageHeader
 from core.routes import CASH_REGISTER_HISTORY_ROUTE, navigate
 from core.theme import (
@@ -45,52 +46,67 @@ def CashRegisterDetailScreen(
                     )
                 ],
             ),
-            ft.Row(
+            ft.ResponsiveRow(
                 spacing=16,
+                run_spacing=16,
                 controls=[
-                    StatCard(
-                        "Total vendido",
-                        _format_money(summary["total_sold"]),
-                        "Vendas concluidas no caixa",
-                        ft.Icons.ATTACH_MONEY,
+                    ft.Container(
+                        col={"xs": 12, "sm": 6, "xl": 3},
+                        content=StatCard(
+                            "Total vendido",
+                            _format_money(summary["total_sold"]),
+                            "Vendas concluidas no caixa",
+                            ft.Icons.ATTACH_MONEY,
+                        ),
                     ),
-                    StatCard(
-                        "Valor esperado",
-                        _format_money(summary["final_amount"]),
-                        "Inicial + vendas",
-                        ft.Icons.POINT_OF_SALE,
+                    ft.Container(
+                        col={"xs": 12, "sm": 6, "xl": 3},
+                        content=StatCard(
+                            "Valor esperado",
+                            _format_money(summary["final_amount"]),
+                            "Inicial + vendas",
+                            ft.Icons.POINT_OF_SALE,
+                        ),
                     ),
-                    StatCard(
-                        "Diferenca",
-                        _format_money(summary["difference"]),
-                        "Valor informado - esperado",
-                        ft.Icons.BALANCE,
+                    ft.Container(
+                        col={"xs": 12, "sm": 6, "xl": 3},
+                        content=StatCard(
+                            "Diferenca",
+                            _format_money(summary["difference"]),
+                            "Valor informado - esperado",
+                            ft.Icons.BALANCE,
+                        ),
                     ),
-                    StatCard(
-                        "Canceladas",
-                        str(summary["canceled_count"]),
-                        "Vendas canceladas vinculadas",
-                        ft.Icons.CANCEL,
+                    ft.Container(
+                        col={"xs": 12, "sm": 6, "xl": 3},
+                        content=StatCard(
+                            "Canceladas",
+                            str(summary["canceled_count"]),
+                            "Vendas canceladas vinculadas",
+                            ft.Icons.CANCEL,
+                        ),
                     ),
                 ],
             ),
             SectionCard(
                 title="Dados do caixa",
                 content=[
-                    _info_row("Operador", cash_register.operator),
-                    _info_row("Abertura", cash_register.opened_at),
-                    _info_row("Fechamento", cash_register.closed_at or "-"),
-                    _info_row("Status", cash_register.status.capitalize()),
-                    _info_row("Valor inicial", _format_money(summary["initial_amount"])),
-                    _info_row("Total vendido", _format_money(summary["total_sold"])),
-                    _info_row("Quantidade de vendas", str(summary["sales_count"])),
-                    _info_row("Quantidade canceladas", str(summary["canceled_count"])),
-                    _info_row("Valor esperado", _format_money(summary["final_amount"])),
+                    _info_row(page, "Operador", cash_register.operator),
+                    _info_row(page, "Abertura", cash_register.opened_at),
+                    _info_row(page, "Fechamento", cash_register.closed_at or "-"),
+                    _info_row(page, "Status", cash_register.status.capitalize()),
+                    _info_row(page, "Valor inicial", _format_money(summary["initial_amount"])),
+                    _info_row(page, "Total vendido", _format_money(summary["total_sold"])),
+                    _info_row(page, "Quantidade de vendas", str(summary["sales_count"])),
+                    _info_row(page, "Quantidade canceladas", str(summary["canceled_count"])),
+                    _info_row(page, "Valor esperado", _format_money(summary["final_amount"])),
                     _info_row(
+                        page,
                         "Valor informado",
                         _format_money(amount_reported) if amount_reported is not None else "-",
                     ),
                     _info_control_row(
+                        page,
                         "Diferenca",
                         ft.Text(
                             _format_money(summary["difference"]),
@@ -99,7 +115,7 @@ def CashRegisterDetailScreen(
                             color=_difference_color(summary["difference"]),
                         ),
                     ),
-                    _info_row("Observacoes", cash_register.notes or "-"),
+                    _info_row(page, "Observacoes", cash_register.notes or "-"),
                 ],
             ),
             SectionCard(
@@ -154,20 +170,16 @@ def _payment_header() -> ft.Control:
     )
 
 
-def _info_row(label: str, value: str) -> ft.Control:
+def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
     return _info_control_row(
+        page,
         label,
         ft.Text(value, size=14, weight=ft.FontWeight.W_600, color=theme_color("text_primary")),
     )
 
 
-def _info_control_row(label: str, value_control: ft.Control) -> ft.Control:
-    return ft.Row(
-        controls=[
-            ft.Container(width=190, content=ft.Text(label, size=13, color=theme_color("text_muted"))),
-            value_control,
-        ],
-    )
+def _info_control_row(page: ft.Page, label: str, value_control: ft.Control) -> ft.Control:
+    return ResponsiveInfoRow(page, label, value_control, label_width=190)
 
 
 def _cell(

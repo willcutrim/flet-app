@@ -6,6 +6,7 @@ from components.feedback.empty_state import EmptyState
 from components.feedback.toast_message import show_toast
 from components.fields.search_field import SearchField
 from components.layout.page_header import PageHeader
+from components.tables.data_table import DataTableViewport
 from core.routes import (
     PRODUCT_DETAIL_ROUTE,
     PRODUCT_EDIT_ROUTE,
@@ -70,7 +71,7 @@ def ProductListScreen(page: ft.Page) -> ft.Control:
             SectionCard(
                 title="Lista de produtos",
                 subtitle="Produtos carregados da API. Fallback local temporario se a API estiver indisponivel.",
-                content=product_rows,
+                content=DataTableViewport(page, product_rows, min_width=1080),
             ),
         ],
     )

@@ -3,6 +3,7 @@ import flet as ft
 from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.empty_state import EmptyState
+from components.layout.page_container import ResponsiveInfoRow
 from components.layout.page_header import PageHeader
 from core.routes import CUSTOMER_EDIT_ROUTE, CUSTOMERS_ROUTE, navigate
 from core.theme import theme_color
@@ -45,11 +46,11 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
             SectionCard(
                 title="Dados do cliente",
                 content=[
-                    _info_row("Telefone", customer.phone),
-                    _info_row("Email", customer.email),
-                    _info_row("CPF/CNPJ", customer.document),
-                    _info_row("Data de nascimento", customer.birth_date or "-"),
-                    _info_row("Status", "Ativo" if customer.active else "Inativo"),
+                    _info_row(page, "Telefone", customer.phone),
+                    _info_row(page, "Email", customer.email),
+                    _info_row(page, "CPF/CNPJ", customer.document),
+                    _info_row(page, "Data de nascimento", customer.birth_date or "-"),
+                    _info_row(page, "Status", "Ativo" if customer.active else "Inativo"),
                 ],
             ),
             SectionCard(
@@ -64,18 +65,14 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
     )
 
 
-def _info_row(label: str, value: str) -> ft.Control:
-    return ft.Row(
-        controls=[
-            ft.Container(
-                width=180,
-                content=ft.Text(label, size=13, color=theme_color("text_muted")),
-            ),
-            ft.Text(
-                value,
-                size=14,
-                weight=ft.FontWeight.W_600,
-                color=theme_color("text_primary"),
-            ),
-        ],
+def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
+    return ResponsiveInfoRow(
+        page,
+        label,
+        ft.Text(
+            value,
+            size=14,
+            weight=ft.FontWeight.W_600,
+            color=theme_color("text_primary"),
+        ),
     )

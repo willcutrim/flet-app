@@ -32,9 +32,9 @@ def main(page: ft.Page):
     apply_page_theme(page)
     page.padding = 0
 
-    page.window.width = 1200
+    page.window.width = 1280
     page.window.height = 800
-    page.window.min_width = 900
+    page.window.min_width = 360
     page.window.min_height = 600
 
     from services.auth_service import auth_service
@@ -44,6 +44,7 @@ def main(page: ft.Page):
     page.on_route_change = lambda event: _handle_route_change(page, event.route)
     page.app_navigate = lambda route: _navigate(page, route)
     page.app_refresh = lambda: _handle_route_change(page, _current_route(page))
+    page.on_resized = lambda _: page.app_refresh()
 
     initial_route = INITIAL_ROUTE if page.route in ("", "/") else page.route
     _handle_route_change(page, initial_route)

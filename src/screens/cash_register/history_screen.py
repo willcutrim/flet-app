@@ -4,6 +4,8 @@ from components.buttons.primary_button import PrimaryButton
 from components.cards.section_card import SectionCard
 from components.feedback.empty_state import EmptyState
 from components.layout.page_header import PageHeader
+from components.layout.page_container import ResponsiveActionRow, ResponsiveFieldRow
+from components.tables.data_table import DataTableViewport
 from core.routes import CASH_REGISTER_DETAIL_ROUTE, CASH_REGISTER_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -76,34 +78,33 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
             SectionCard(
                 title="Filtros",
                 content=[
-                    ft.Row(
-                        spacing=12,
-                        controls=[
-                            ft.Container(expand=2, content=operator_field),
-                            ft.Container(expand=1, content=start_date_field),
-                            ft.Container(expand=1, content=end_date_field),
-                            ft.Container(expand=1, content=status_field),
-                        ],
+                    ResponsiveFieldRow(
+                        page,
+                        operator_field,
+                        start_date_field,
+                        end_date_field,
+                        status_field,
                     ),
-                    ft.Row(
-                        spacing=12,
-                        alignment=ft.MainAxisAlignment.END,
-                        controls=[
-                            ft.Button(
-                                content="Limpar",
-                                height=40,
-                                color=theme_color("text_primary"),
-                                on_click=clear_filters,
-                            ),
-                            PrimaryButton("Filtrar", icon=ft.Icons.FILTER_ALT, on_click=handle_filter),
-                        ],
+                    ResponsiveActionRow(
+                        page,
+                        ft.Button(
+                            content="Limpar",
+                            height=40,
+                            color=theme_color("text_primary"),
+                            on_click=clear_filters,
+                        ),
+                        PrimaryButton(
+                            "Filtrar",
+                            icon=ft.Icons.FILTER_ALT,
+                            on_click=handle_filter,
+                        ),
                     ),
                 ],
             ),
             SectionCard(
                 title="Caixas registrados",
                 subtitle="Historico carregado da API. Fallback local temporario se a API estiver indisponivel.",
-                content=register_rows,
+                content=DataTableViewport(page, register_rows, min_width=1080),
             ),
         ],
     )

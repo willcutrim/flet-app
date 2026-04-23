@@ -29,11 +29,23 @@ def PageHeader(
             )
         )
 
-    return ft.Row(
-        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-        vertical_alignment=ft.CrossAxisAlignment.START,
+    return ft.ResponsiveRow(
+        spacing=16,
+        run_spacing=12,
         controls=[
-            title_area,
-            ft.Row(spacing=8, controls=actions or []),
+            ft.Container(
+                col={"xs": 12, "lg": 7},
+                content=title_area,
+            ),
+            ft.Container(
+                col={"xs": 12, "lg": 5},
+                content=ft.Row(
+                    wrap=True,
+                    spacing=8,
+                    run_spacing=8,
+                    alignment=ft.MainAxisAlignment.END,
+                    controls=actions or [],
+                ),
+            ),
         ],
     )

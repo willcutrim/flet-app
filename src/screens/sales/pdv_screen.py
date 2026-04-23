@@ -5,6 +5,7 @@ from components.cards.section_card import SectionCard
 from components.feedback.empty_state import EmptyState
 from components.feedback.toast_message import show_toast
 from components.fields.search_field import SearchField
+from components.layout.page_container import ResponsiveFieldRow
 from components.layout.page_header import PageHeader
 from core.routes import CASH_REGISTER_ROUTE, SALES_ROUTE, navigate
 from core.theme import (
@@ -12,6 +13,7 @@ from core.theme import (
     BORDER_RADIUS_MD,
     SPACING_MD,
     SPACING_SM,
+    is_mobile_layout,
 )
 from state.auth_state import auth_state
 from state.cart_state import cart_state
@@ -39,7 +41,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
     )
     status_text = ft.Text(value="", size=13, color=theme_color("text_muted"), visible=False)
     total_card = _total_card(total_text)
-    actions_row = ft.Row(spacing=SPACING_SM)
+    actions_row = ft.ResponsiveRow(spacing=SPACING_SM, run_spacing=SPACING_SM)
 
     def set_status(message: str, color: str, kind: str):
         status_text.value = message
@@ -166,21 +168,24 @@ def PdvScreen(page: ft.Page) -> ft.Control:
 
     actions_row.controls = [
         ft.Container(
-            expand=True,
+            col={"xs": 12, "sm": 6},
             content=PrimaryButton(
                 "Finalizar venda",
                 on_click=finish_sale,
             ),
         ),
-        ft.Button(
-            content="Cancelar venda",
-            height=44,
-            bgcolor=theme_color("error"),
-            color=theme_color("on_error"),
-            style=ft.ButtonStyle(
-                shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
+        ft.Container(
+            col={"xs": 12, "sm": 6},
+            content=ft.Button(
+                content="Cancelar venda",
+                height=44,
+                bgcolor=theme_color("error"),
+                color=theme_color("on_error"),
+                style=ft.ButtonStyle(
+                    shape=ft.RoundedRectangleBorder(radius=BORDER_RADIUS_MD),
+                ),
+                on_click=cancel_sale,
             ),
-            on_click=cancel_sale,
         ),
     ]
 
@@ -211,13 +216,12 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                     ),
                 ],
             ),
-            ft.Row(
-                expand=True,
+            ft.ResponsiveRow(
                 spacing=24,
-                vertical_alignment=ft.CrossAxisAlignment.STRETCH,
+                run_spacing=24,
                 controls=[
                     ft.Container(
-                        expand=True,
+                        col={"xs": 12, "xl": 8},
                         content=SectionCard(
                             title="Produtos",
                             subtitle="Adicione itens ao carrinho rapidamente.",
@@ -227,13 +231,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                                     size=13,
                                     color=theme_color("text_muted"),
                                 ),
-                                ft.Row(
-                                    spacing=12,
-                                    controls=[
-                                        ft.Container(expand=True, content=customer_field),
-                                        ft.Container(expand=True, content=payment_field),
-                                    ],
-                                ),
+                                ResponsiveFieldRow(page, customer_field, payment_field),
                                 SearchField(
                                     hint_text="Buscar produto...",
                                     on_change=handle_search,
@@ -243,13 +241,13 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                         ),
                     ),
                     ft.Container(
-                        width=420,
+                        col={"xs": 12, "xl": 4},
                         content=SectionCard(
                             title="Carrinho",
                             subtitle="Itens desta venda.",
                             content=[
                                 ft.Container(
-                                    height=360,
+                                    height=320 if is_mobile_layout(page) else 360,
                                     content=cart_list,
                                 ),
                                 total_card,

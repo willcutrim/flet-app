@@ -2,6 +2,7 @@ import flet as ft
 
 from components.feedback.toast_message import show_toast
 from core.routes import DASHBOARD_ROUTE, navigate
+from core.theme import is_mobile_layout, viewport_width
 from services.auth_service import auth_service
 from state.auth_state import auth_state
 
@@ -48,13 +49,17 @@ def LoginScreen(page: ft.Page) -> ft.Control:
         show_toast(page, result["error"], "error")
         page.update()
 
+    compact = is_mobile_layout(page)
+    form_width = 400 if viewport_width(page) >= 480 else None
+
     return ft.Container(
         expand=True,
         bgcolor="#0F172A",
         alignment=ft.Alignment.CENTER,
+        padding=16 if compact else 24,
         content=ft.Container(
-            width=400,
-            padding=32,
+            width=form_width,
+            padding=24 if compact else 32,
             border_radius=8,
             bgcolor="#111827",
             content=ft.Column(

@@ -6,6 +6,7 @@ from components.cards.stat_card import StatCard
 from components.feedback.empty_state import EmptyState
 from components.fields.search_field import SearchField
 from components.layout.page_header import PageHeader
+from components.tables.data_table import DataTableViewport
 from core.routes import SALE_DETAIL_ROUTE, SALES_PDV_ROUTE, SALES_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -19,16 +20,48 @@ from state.sales_state import sales_state
 
 def SaleListScreen(page: ft.Page) -> ft.Control:
     sale_rows = ft.Column(spacing=8)
-    metrics_row = ft.Row(spacing=16)
+    metrics_row = ft.ResponsiveRow(spacing=16, run_spacing=16)
 
     def refresh_sales(search_term: str = ""):
         filtered_sales = sales_state.load_sales(search_term)
         metrics = sales_state.get_metrics()
         metrics_row.controls = [
-            StatCard("Vendas", str(metrics["sales_count"]), "Vendas concluidas", ft.Icons.SHOPPING_CART),
-            StatCard("Total vendido", _format_money(metrics["total_sold"]), "Vendas concluidas", ft.Icons.ATTACH_MONEY),
-            StatCard("Ticket medio", _format_money(metrics["average_ticket"]), "Media por venda", ft.Icons.BAR_CHART),
-            StatCard("Canceladas", str(metrics["canceled"]), "Vendas canceladas", ft.Icons.CANCEL),
+            ft.Container(
+                col={"xs": 12, "sm": 6, "xl": 3},
+                content=StatCard(
+                    "Vendas",
+                    str(metrics["sales_count"]),
+                    "Vendas concluidas",
+                    ft.Icons.SHOPPING_CART,
+                ),
+            ),
+            ft.Container(
+                col={"xs": 12, "sm": 6, "xl": 3},
+                content=StatCard(
+                    "Total vendido",
+                    _format_money(metrics["total_sold"]),
+                    "Vendas concluidas",
+                    ft.Icons.ATTACH_MONEY,
+                ),
+            ),
+            ft.Container(
+                col={"xs": 12, "sm": 6, "xl": 3},
+                content=StatCard(
+                    "Ticket medio",
+                    _format_money(metrics["average_ticket"]),
+                    "Media por venda",
+                    ft.Icons.BAR_CHART,
+                ),
+            ),
+            ft.Container(
+                col={"xs": 12, "sm": 6, "xl": 3},
+                content=StatCard(
+                    "Canceladas",
+                    str(metrics["canceled"]),
+                    "Vendas canceladas",
+                    ft.Icons.CANCEL,
+                ),
+            ),
         ]
 
         sale_rows.controls.clear()
@@ -76,7 +109,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
             SectionCard(
                 title="Lista de vendas",
                 subtitle="Historico comercial carregado da API.",
-                content=sale_rows,
+                content=DataTableViewport(page, sale_rows, min_width=1080),
             ),
         ],
     )

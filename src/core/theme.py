@@ -114,3 +114,39 @@ BORDER_RADIUS_LG = 12
 
 SIDEBAR_WIDTH = 260
 HEADER_HEIGHT = 72
+DEFAULT_VIEWPORT_WIDTH = 1280
+MOBILE_BREAKPOINT = 640
+COMPACT_BREAKPOINT = 900
+SIDEBAR_COLLAPSE_BREAKPOINT = 1120
+
+
+def viewport_width(page: ft.Page | None) -> int:
+    if page is None:
+        return DEFAULT_VIEWPORT_WIDTH
+
+    window = getattr(page, "window", None)
+    window_width = getattr(window, "width", None)
+    if window_width:
+        return int(window_width)
+
+    page_width = getattr(page, "width", None)
+    if page_width:
+        return int(page_width)
+
+    return DEFAULT_VIEWPORT_WIDTH
+
+
+def is_mobile_layout(page: ft.Page | None) -> bool:
+    return viewport_width(page) < MOBILE_BREAKPOINT
+
+
+def is_compact_layout(page: ft.Page | None) -> bool:
+    return viewport_width(page) < COMPACT_BREAKPOINT
+
+
+def is_sidebar_collapsed(page: ft.Page | None) -> bool:
+    return viewport_width(page) < SIDEBAR_COLLAPSE_BREAKPOINT
+
+
+def page_horizontal_padding(page: ft.Page | None) -> int:
+    return SPACING_MD if is_mobile_layout(page) else SPACING_LG

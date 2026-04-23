@@ -24,6 +24,9 @@ class CustomerService:
     def inactivate_customer(self, customer_id) -> CustomerDTO:
         return _customer_from_api(response_object(api_client.post(f"{self.endpoint}{customer_id}/inactivate/")))
 
+    def activate_customer(self, customer_id) -> CustomerDTO:
+        return _customer_from_api(response_object(api_client.post(f"{self.endpoint}{customer_id}/activate/")))
+
 
 def _customer_from_api(data: dict) -> CustomerDTO:
     return CustomerDTO(
