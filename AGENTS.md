@@ -86,9 +86,9 @@ A evolucao deve preservar essa separacao para facilitar a integracao posterior c
 - Use apenas componentes Flet (`ft.*`) e componentes locais baseados em Flet.
 - Nao use HTML, CSS, JavaScript ou templates web dentro das telas Flet.
 - Monte layouts com `ft.Row`, `ft.Column`, `ft.Container`, `ft.Stack`, `ft.ResponsiveRow` e controles Flet equivalentes.
-- Use `AppShell` para telas autenticadas com estrutura principal do app.
-- Use `PageHeader` para cabecalhos de paginas internas.
-- Use `SectionCard` para agrupar blocos de conteudo.
+- Use `app_shell` para telas autenticadas com estrutura principal do app.
+- Use `page_header` para cabecalhos de paginas internas.
+- Use `section_card` para agrupar blocos de conteudo.
 - Use botoes e campos existentes em `src/components/` antes de criar novos.
 - Siga o tema centralizado em `src/core/theme.py` e, quando aplicavel, os tokens em `src/theme/`.
 - Nao hardcode cores, espacamentos ou bordas quando ja houver constante no tema.

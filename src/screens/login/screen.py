@@ -7,7 +7,7 @@ from services.auth_service import auth_service
 from state.auth_state import auth_state
 
 
-def LoginScreen(page: ft.Page) -> ft.Control:
+def login_screen(page: ft.Page) -> ft.Control:
     error_text = ft.Text(
         value="",
         color="#F87171",

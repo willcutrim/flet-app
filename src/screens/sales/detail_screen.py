@@ -1,11 +1,11 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
-from components.layout.page_container import ResponsiveInfoRow
-from components.layout.page_header import PageHeader
-from components.tables.data_table import DataTableViewport
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
+from components.layout.page_container import responsive_info_row
+from components.layout.page_header import page_header
+from components.tables.data_table import data_table_viewport
 from core.routes import SALES_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -16,12 +16,12 @@ from models.dto.sale_dto import SaleDTO
 from screens.sales.cancel_flow import open_cancel_sale_dialog
 
 
-def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
+def sale_detail_screen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
     if sale is None:
-        return EmptyState(
+        return empty_state(
             title="Venda nao encontrada",
             message="Volte para a lista e selecione uma venda valida.",
-            action=PrimaryButton("Voltar para vendas", on_click=lambda _: navigate(page, SALES_ROUTE)),
+            action=primary_button("Voltar para vendas", on_click=lambda _: navigate(page, SALES_ROUTE)),
         )
 
     status_value = ft.Text(
@@ -55,7 +55,7 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
         weight=ft.FontWeight.W_600,
         color=theme_color("text_primary"),
     )
-    cancellation_card = SectionCard(
+    cancellation_card = section_card(
         title="Cancelamento",
         content=[
             _info_control_row(page, "Motivo", cancellation_reason_value),
@@ -95,7 +95,7 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title=sale.code,
                 subtitle="Detalhes da venda.",
                 actions=[
@@ -107,7 +107,7 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
                     cancel_button,
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Dados da venda",
                 content=[
                     _info_row(page, "Cliente", sale.customer),
@@ -122,10 +122,10 @@ def SaleDetailScreen(page: ft.Page, sale: SaleDTO | None) -> ft.Control:
                 ],
             ),
             cancellation_card,
-            SectionCard(
+            section_card(
                 title="Itens da venda",
                 content=[
-                    DataTableViewport(
+                    data_table_viewport(
                         page,
                         ft.Column(
                             spacing=8,
@@ -151,7 +151,7 @@ def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
 
 
 def _info_control_row(page: ft.Page, label: str, value_control: ft.Control) -> ft.Control:
-    return ResponsiveInfoRow(page, label, value_control)
+    return responsive_info_row(page, label, value_control)
 
 
 def _items_header() -> ft.Control:

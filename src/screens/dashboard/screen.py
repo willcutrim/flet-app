@@ -1,18 +1,18 @@
 import flet as ft
 
-from components.cards.section_card import SectionCard
-from components.cards.stat_card import StatCard
-from components.charts.payment_pie_chart import PaymentPieChart
-from components.charts.sales_bar_chart import SalesBarChart
-from components.charts.sales_line_chart import SalesLineChart
-from components.layout.page_header import PageHeader
-from components.tables.recent_sales_table import RecentSalesTable
-from components.tables.stock_alert_list import StockAlertList
+from components.cards.section_card import section_card
+from components.cards.stat_card import stat_card
+from components.charts.payment_pie_chart import payment_pie_chart
+from components.charts.sales_bar_chart import sales_bar_chart
+from components.charts.sales_line_chart import sales_line_chart
+from components.layout.page_header import page_header
+from components.tables.recent_sales_table import recent_sales_table
+from components.tables.stock_alert_list import stock_alert_list
 from state.auth_state import auth_state
 from state.dashboard_state import dashboard_state
 
 
-def DashboardScreen() -> ft.Control:
+def dashboard_screen() -> ft.Control:
     user = auth_state.user or {}
     user_name = user.get("nome")
     welcome_message = f"Bem-vindo, {user_name}" if user_name else "Bem-vindo"
@@ -22,7 +22,7 @@ def DashboardScreen() -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Dashboard",
                 subtitle=welcome_message,
             ),
@@ -48,7 +48,7 @@ def _metrics_grid() -> ft.Control:
         controls=[
             ft.Container(
                 col={"xs": 12, "sm": 6, "md": 4, "xl": 2.4},
-                content=StatCard(
+                content=stat_card(
                     title=metric["title"],
                     value=metric["value"],
                     description=metric["description"],
@@ -67,26 +67,26 @@ def _charts_grid() -> ft.Control:
         controls=[
             ft.Container(
                 col={"xs": 12, "md": 6},
-                content=SectionCard(
+                content=section_card(
                     title="Vendas por dia",
                     subtitle="Receita consolidada por data.",
-                    content=SalesBarChart(dashboard_state.sales_by_day),
+                    content=sales_bar_chart(dashboard_state.sales_by_day),
                 ),
             ),
             ft.Container(
                 col={"xs": 12, "md": 6},
-                content=SectionCard(
+                content=section_card(
                     title="Formas de pagamento",
                     subtitle="Participacao por meio de pagamento.",
-                    content=PaymentPieChart(dashboard_state.sales_by_payment_method),
+                    content=payment_pie_chart(dashboard_state.sales_by_payment_method),
                 ),
             ),
             ft.Container(
                 col=12,
-                content=SectionCard(
+                content=section_card(
                     title="Evolucao de vendas",
                     subtitle="Tendencia dos ultimos dias.",
-                    content=SalesLineChart(dashboard_state.sales_trend),
+                    content=sales_line_chart(dashboard_state.sales_trend),
                 ),
             ),
         ],
@@ -100,18 +100,18 @@ def _operational_summary() -> ft.Control:
         controls=[
             ft.Container(
                 col={"xs": 12, "lg": 8},
-                content=SectionCard(
+                content=section_card(
                     title="Ultimas vendas",
                     subtitle="Movimentacoes recentes para acompanhamento rapido.",
-                    content=RecentSalesTable(dashboard_state.recent_sales),
+                    content=recent_sales_table(dashboard_state.recent_sales),
                 ),
             ),
             ft.Container(
                 col={"xs": 12, "lg": 4},
-                content=SectionCard(
+                content=section_card(
                     title="Alertas de estoque",
                     subtitle="Produtos abaixo do minimo operacional.",
-                    content=StockAlertList(dashboard_state.low_stock_products),
+                    content=stock_alert_list(dashboard_state.low_stock_products),
                 ),
             ),
         ],

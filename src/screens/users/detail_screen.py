@@ -1,28 +1,28 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
-from components.layout.page_container import ResponsiveInfoRow
-from components.layout.page_header import PageHeader
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
+from components.layout.page_container import responsive_info_row
+from components.layout.page_header import page_header
 from core.routes import USER_EDIT_ROUTE, USERS_ROUTE, navigate
 from core.theme import theme_color
 from models.dto.user_dto import UserDTO
 
 
-def UserDetailScreen(page: ft.Page, user: UserDTO | None) -> ft.Control:
+def user_detail_screen(page: ft.Page, user: UserDTO | None) -> ft.Control:
     if user is None:
-        return EmptyState(
+        return empty_state(
             title="Usuario nao encontrado",
             message="Volte para a lista e selecione um usuario valido.",
-            action=PrimaryButton("Voltar para usuarios", on_click=lambda _: navigate(page, USERS_ROUTE)),
+            action=primary_button("Voltar para usuarios", on_click=lambda _: navigate(page, USERS_ROUTE)),
         )
 
     return ft.Column(
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title=user.name,
                 subtitle="Detalhes do usuario do sistema.",
                 actions=[
@@ -31,14 +31,14 @@ def UserDetailScreen(page: ft.Page, user: UserDTO | None) -> ft.Control:
                         color=theme_color("text_primary"),
                         on_click=lambda _: navigate(page, USERS_ROUTE),
                     ),
-                    PrimaryButton(
+                    primary_button(
                         "Editar usuario",
                         icon=ft.Icons.EDIT,
                         on_click=lambda _: navigate(page, f"{USER_EDIT_ROUTE}/{user.id}"),
                     ),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Dados de acesso",
                 content=[
                     _info_row(page, "Email", user.email),
@@ -52,7 +52,7 @@ def UserDetailScreen(page: ft.Page, user: UserDTO | None) -> ft.Control:
 
 
 def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
-    return ResponsiveInfoRow(
+    return responsive_info_row(
         page,
         label,
         ft.Text(

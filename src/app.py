@@ -79,14 +79,14 @@ def _current_route(page: ft.Page) -> str:
 
 
 def _build_content(page: ft.Page, route: str) -> ft.Control:
-    from components.feedback.empty_state import EmptyState
-    from components.layout.app_shell import AppShell
+    from components.feedback.empty_state import empty_state
+    from components.layout.app_shell import app_shell
     from core.permissions import can_access_route
 
     if not can_access_route(route):
-        return AppShell(
+        return app_shell(
             page=page,
-            content=EmptyState(
+            content=empty_state(
                 title="Acesso nao permitido",
                 message="Seu perfil nao tem permissao para acessar esta area.",
             ),
@@ -94,195 +94,195 @@ def _build_content(page: ft.Page, route: str) -> ft.Control:
         )
 
     if route == DASHBOARD_ROUTE:
-        from screens.dashboard.screen import DashboardScreen
+        from screens.dashboard.screen import dashboard_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=DashboardScreen(),
+            content=dashboard_screen(),
             title="Dashboard",
         )
 
     if route == CASH_REGISTER_ROUTE:
-        from screens.cash_register.screen import CashRegisterScreen
+        from screens.cash_register.screen import cash_register_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CashRegisterScreen(page),
+            content=cash_register_screen(page),
             title="Caixa",
         )
 
     if route == CASH_REGISTER_HISTORY_ROUTE:
-        from screens.cash_register.history_screen import CashRegisterHistoryScreen
+        from screens.cash_register.history_screen import cash_register_history_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CashRegisterHistoryScreen(page),
+            content=cash_register_history_screen(page),
             title="Historico de caixa",
         )
 
     if route.startswith(f"{CASH_REGISTER_DETAIL_ROUTE}/"):
-        from screens.cash_register.detail_screen import CashRegisterDetailScreen
+        from screens.cash_register.detail_screen import cash_register_detail_screen
         from state.cash_register_state import cash_register_state
 
         cash_register = cash_register_state.get_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CashRegisterDetailScreen(page, cash_register=cash_register),
+            content=cash_register_detail_screen(page, cash_register=cash_register),
             title="Detalhe do caixa",
         )
 
     if route == PRODUCTS_ROUTE:
-        from screens.products.list_screen import ProductListScreen
+        from screens.products.list_screen import product_list_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=ProductListScreen(page),
+            content=product_list_screen(page),
             title="Produtos",
         )
 
     if route == PRODUCT_FORM_ROUTE:
-        from screens.products.form_screen import ProductFormScreen
+        from screens.products.form_screen import product_form_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=ProductFormScreen(page),
+            content=product_form_screen(page),
             title="Novo produto",
         )
 
     if route.startswith(f"{PRODUCT_EDIT_ROUTE}/"):
-        from screens.products.form_screen import ProductFormScreen
+        from screens.products.form_screen import product_form_screen
         from state.product_state import product_state
 
         product = product_state.get_product_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=ProductFormScreen(page, product=product),
+            content=product_form_screen(page, product=product),
             title="Editar produto",
         )
 
     if route.startswith(f"{PRODUCT_DETAIL_ROUTE}/"):
-        from screens.products.detail_screen import ProductDetailScreen
+        from screens.products.detail_screen import product_detail_screen
         from state.product_state import product_state
 
         product = product_state.get_product_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=ProductDetailScreen(page, product=product),
+            content=product_detail_screen(page, product=product),
             title="Produto",
         )
 
     if route == CUSTOMERS_ROUTE:
-        from screens.customers.list_screen import CustomerListScreen
+        from screens.customers.list_screen import customer_list_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CustomerListScreen(page),
+            content=customer_list_screen(page),
             title="Clientes",
         )
 
     if route == CUSTOMER_FORM_ROUTE:
-        from screens.customers.form_screen import CustomerFormScreen
+        from screens.customers.form_screen import customer_form_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CustomerFormScreen(page),
+            content=customer_form_screen(page),
             title="Novo cliente",
         )
 
     if route.startswith(f"{CUSTOMER_EDIT_ROUTE}/"):
-        from screens.customers.form_screen import CustomerFormScreen
+        from screens.customers.form_screen import customer_form_screen
         from state.customer_state import customer_state
 
         customer = customer_state.get_customer_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CustomerFormScreen(page, customer=customer),
+            content=customer_form_screen(page, customer=customer),
             title="Editar cliente",
         )
 
     if route.startswith(f"{CUSTOMER_DETAIL_ROUTE}/"):
-        from screens.customers.detail_screen import CustomerDetailScreen
+        from screens.customers.detail_screen import customer_detail_screen
         from state.customer_state import customer_state
 
         customer = customer_state.get_customer_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=CustomerDetailScreen(page, customer=customer),
+            content=customer_detail_screen(page, customer=customer),
             title="Cliente",
         )
 
     if route == SALES_ROUTE:
-        from screens.sales.list_screen import SaleListScreen
+        from screens.sales.list_screen import sale_list_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=SaleListScreen(page),
+            content=sale_list_screen(page),
             title="Vendas",
         )
 
     if route.startswith(f"{SALE_DETAIL_ROUTE}/"):
-        from screens.sales.detail_screen import SaleDetailScreen
+        from screens.sales.detail_screen import sale_detail_screen
         from state.sales_state import sales_state
 
         sale = sales_state.get_sale_by_id(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=SaleDetailScreen(page, sale=sale),
+            content=sale_detail_screen(page, sale=sale),
             title="Venda",
         )
 
     if route == SALES_PDV_ROUTE:
-        from screens.sales.pdv_screen import PdvScreen
+        from screens.sales.pdv_screen import pdv_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=PdvScreen(page),
+            content=pdv_screen(page),
             title="PDV",
         )
 
     if route == USERS_ROUTE:
-        from screens.users.list_screen import UserListScreen
+        from screens.users.list_screen import user_list_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=UserListScreen(page),
+            content=user_list_screen(page),
             title="Usuarios",
         )
 
     if route == USER_FORM_ROUTE:
-        from screens.users.form_screen import UserFormScreen
+        from screens.users.form_screen import user_form_screen
 
-        return AppShell(
+        return app_shell(
             page=page,
-            content=UserFormScreen(page),
+            content=user_form_screen(page),
             title="Novo usuario",
         )
 
     if route.startswith(f"{USER_EDIT_ROUTE}/"):
-        from screens.users.form_screen import UserFormScreen
+        from screens.users.form_screen import user_form_screen
         from state.user_state import user_state
 
         user = user_state.get_user(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=UserFormScreen(page, user=user),
+            content=user_form_screen(page, user=user),
             title="Editar usuario",
         )
 
     if route.startswith(f"{USER_DETAIL_ROUTE}/"):
-        from screens.users.detail_screen import UserDetailScreen
+        from screens.users.detail_screen import user_detail_screen
         from state.user_state import user_state
 
         user = user_state.get_user(_route_id(route))
-        return AppShell(
+        return app_shell(
             page=page,
-            content=UserDetailScreen(page, user=user),
+            content=user_detail_screen(page, user=user),
             title="Usuario",
         )
 
-    from screens.login.screen import LoginScreen
+    from screens.login.screen import login_screen
 
-    return LoginScreen(page)
+    return login_screen(page)
 
 
 def _route_id(route: str) -> str:

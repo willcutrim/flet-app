@@ -1,10 +1,10 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
 from components.feedback.toast_message import show_toast
-from components.layout.page_container import ResponsiveActionRow, ResponsiveFieldRow
-from components.layout.page_header import PageHeader
+from components.layout.page_container import responsive_action_row, responsive_field_row
+from components.layout.page_header import page_header
 from core.routes import CUSTOMERS_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -14,7 +14,7 @@ from models.dto.customer_dto import CustomerDTO
 from state.customer_state import customer_state
 
 
-def CustomerFormScreen(page: ft.Page, customer: CustomerDTO | None = None) -> ft.Control:
+def customer_form_screen(page: ft.Page, customer: CustomerDTO | None = None) -> ft.Control:
     is_editing = customer is not None
     name_field = _text_field("Nome *", value=customer.name if customer else "")
     phone_field = _phone_field("Telefone *", page)
@@ -93,7 +93,7 @@ def CustomerFormScreen(page: ft.Page, customer: CustomerDTO | None = None) -> ft
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Editar cliente" if is_editing else "Novo cliente",
                 subtitle=(
                     "Atualize os dados do cliente."
@@ -101,13 +101,13 @@ def CustomerFormScreen(page: ft.Page, customer: CustomerDTO | None = None) -> ft
                     else "Cadastre dados de contato e identificacao do cliente."
                 ),
             ),
-            SectionCard(
+            section_card(
                 title="Dados do cliente",
                 subtitle="Campos marcados com * sao obrigatorios.",
                 content=[
-                    ResponsiveFieldRow(page, name_field, phone_field),
-                    ResponsiveFieldRow(page, email_field, document_field),
-                    ResponsiveFieldRow(page, birth_date_field, active_switch),
+                    responsive_field_row(page, name_field, phone_field),
+                    responsive_field_row(page, email_field, document_field),
+                    responsive_field_row(page, birth_date_field, active_switch),
                     notes_field,
                     status_text,
                     _actions(
@@ -181,7 +181,7 @@ def _date_field(label: str, page: ft.Page) -> ft.TextField:
 
 
 def _actions(page: ft.Page, on_save, on_cancel) -> ft.Control:
-    return ResponsiveActionRow(
+    return responsive_action_row(
         page,
         ft.Button(
             content="Cancelar",
@@ -192,7 +192,7 @@ def _actions(page: ft.Page, on_save, on_cancel) -> ft.Control:
             ),
             on_click=on_cancel,
         ),
-        PrimaryButton("Salvar cliente", icon=ft.Icons.SAVE, on_click=on_save),
+        primary_button("Salvar cliente", icon=ft.Icons.SAVE, on_click=on_save),
     )
 
 

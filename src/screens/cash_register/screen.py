@@ -1,10 +1,10 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
 from components.feedback.toast_message import show_toast
-from components.layout.page_container import ResponsiveActionRow, ResponsiveInfoRow
-from components.layout.page_header import PageHeader
+from components.layout.page_container import responsive_action_row, responsive_info_row
+from components.layout.page_header import page_header
 from core.routes import CASH_REGISTER_HISTORY_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -14,14 +14,14 @@ from state.auth_state import auth_state
 from state.cash_register_state import cash_register_state
 
 
-def CashRegisterScreen(page: ft.Page) -> ft.Control:
+def cash_register_screen(page: ft.Page) -> ft.Control:
     content = ft.Column(spacing=24)
     status_text = ft.Text(value="", size=14, color=theme_color("text_muted"), visible=False)
 
     def render():
         content.controls.clear()
         content.controls.append(
-            PageHeader(
+            page_header(
                 title="Caixa",
                 subtitle="Controle a abertura e o fechamento do caixa da operacao.",
                 actions=[
@@ -119,7 +119,7 @@ def _closed_cash_register_view(page: ft.Page, on_open) -> ft.Control:
             color=theme_color("text_secondary"),
         ),
         initial_amount_field,
-        PrimaryButton(
+        primary_button(
             "Abrir caixa",
             icon=ft.Icons.POINT_OF_SALE,
             on_click=lambda _: on_open(initial_amount_field),
@@ -157,7 +157,7 @@ def _closed_cash_register_view(page: ft.Page, on_open) -> ft.Control:
             )
         )
 
-    return SectionCard(
+    return section_card(
         title="Abrir caixa",
         subtitle="Informe o valor inicial para iniciar as vendas.",
         content=controls,
@@ -180,7 +180,7 @@ def _open_cash_register_view(page: ft.Page, on_close) -> ft.Control:
         label_style=ft.TextStyle(color=theme_color("text_muted")),
     )
 
-    return SectionCard(
+    return section_card(
         title=f"Caixa {cash_register.code}",
         subtitle="Caixa aberto e pronto para registrar vendas.",
         content=[
@@ -193,7 +193,7 @@ def _open_cash_register_view(page: ft.Page, on_close) -> ft.Control:
             _info_row(page, "Status", cash_register.status.capitalize()),
             amount_reported_field,
             notes_field,
-            ResponsiveActionRow(
+            responsive_action_row(
                 page,
                 ft.Button(
                     content="Fechar caixa",
@@ -211,7 +211,7 @@ def _open_cash_register_view(page: ft.Page, on_close) -> ft.Control:
 
 
 def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
-    return ResponsiveInfoRow(
+    return responsive_info_row(
         page,
         label,
         ft.Text(

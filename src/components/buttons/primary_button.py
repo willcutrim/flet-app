@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import BORDER_RADIUS_MD, theme_color
 
 
-def PrimaryButton(
+def primary_button(
     text: str,
     on_click=None,
     icon: str | None = None,

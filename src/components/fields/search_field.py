@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import BORDER_RADIUS_MD, theme_color
 
 
-def SearchField(
+def search_field(
     hint_text: str = "Buscar...",
     on_change=None,
 ) -> ft.Control:

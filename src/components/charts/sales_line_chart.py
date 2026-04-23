@@ -12,7 +12,7 @@ PADDING_TOP = 18
 PADDING_BOTTOM = 18
 
 
-def SalesLineChart(data: list[dict]) -> ft.Control:
+def sales_line_chart(data: list[dict]) -> ft.Control:
     if not data:
         return _empty_chart("Sem evolucao de vendas.")
 

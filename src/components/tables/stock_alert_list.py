@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import BORDER_RADIUS_MD, theme_color
 
 
-def StockAlertList(alerts: list[dict]) -> ft.Control:
+def stock_alert_list(alerts: list[dict]) -> ft.Control:
     if not alerts:
         return _empty("Nenhum produto em alerta.")
 

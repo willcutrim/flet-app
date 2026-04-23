@@ -1,11 +1,11 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.cards.stat_card import StatCard
-from components.feedback.empty_state import EmptyState
-from components.layout.page_container import ResponsiveInfoRow
-from components.layout.page_header import PageHeader
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.cards.stat_card import stat_card
+from components.feedback.empty_state import empty_state
+from components.layout.page_container import responsive_info_row
+from components.layout.page_header import page_header
 from core.routes import CASH_REGISTER_HISTORY_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -14,15 +14,15 @@ from core.theme import (
 from state.cash_register_state import CashRegister, cash_register_state
 
 
-def CashRegisterDetailScreen(
+def cash_register_detail_screen(
     page: ft.Page,
     cash_register: CashRegister | None,
 ) -> ft.Control:
     if cash_register is None:
-        return EmptyState(
+        return empty_state(
             title="Caixa nao encontrado",
             message="Volte para o historico e selecione um caixa valido.",
-            action=PrimaryButton(
+            action=primary_button(
                 "Voltar para historico",
                 on_click=lambda _: navigate(page, CASH_REGISTER_HISTORY_ROUTE),
             ),
@@ -35,7 +35,7 @@ def CashRegisterDetailScreen(
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title=cash_register.code,
                 subtitle="Resumo operacional do caixa.",
                 actions=[
@@ -52,7 +52,7 @@ def CashRegisterDetailScreen(
                 controls=[
                     ft.Container(
                         col={"xs": 12, "sm": 6, "xl": 3},
-                        content=StatCard(
+                        content=stat_card(
                             "Total vendido",
                             _format_money(summary["total_sold"]),
                             "Vendas concluidas no caixa",
@@ -61,7 +61,7 @@ def CashRegisterDetailScreen(
                     ),
                     ft.Container(
                         col={"xs": 12, "sm": 6, "xl": 3},
-                        content=StatCard(
+                        content=stat_card(
                             "Valor esperado",
                             _format_money(summary["final_amount"]),
                             "Inicial + vendas",
@@ -70,7 +70,7 @@ def CashRegisterDetailScreen(
                     ),
                     ft.Container(
                         col={"xs": 12, "sm": 6, "xl": 3},
-                        content=StatCard(
+                        content=stat_card(
                             "Diferenca",
                             _format_money(summary["difference"]),
                             "Valor informado - esperado",
@@ -79,7 +79,7 @@ def CashRegisterDetailScreen(
                     ),
                     ft.Container(
                         col={"xs": 12, "sm": 6, "xl": 3},
-                        content=StatCard(
+                        content=stat_card(
                             "Canceladas",
                             str(summary["canceled_count"]),
                             "Vendas canceladas vinculadas",
@@ -88,7 +88,7 @@ def CashRegisterDetailScreen(
                     ),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Dados do caixa",
                 content=[
                     _info_row(page, "Operador", cash_register.operator),
@@ -118,7 +118,7 @@ def CashRegisterDetailScreen(
                     _info_row(page, "Observacoes", cash_register.notes or "-"),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Totais por pagamento",
                 subtitle="Baseado nas vendas vinculadas a este caixa.",
                 content=_payment_rows(summary["payment_totals"]),
@@ -130,7 +130,7 @@ def CashRegisterDetailScreen(
 def _payment_rows(payment_totals: dict) -> list[ft.Control]:
     if not payment_totals:
         return [
-            EmptyState(
+            empty_state(
                 title="Sem vendas detalhadas",
                 message="Nao ha vendas vinculadas a este caixa para totalizar pagamentos.",
             )
@@ -179,7 +179,7 @@ def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
 
 
 def _info_control_row(page: ft.Page, label: str, value_control: ft.Control) -> ft.Control:
-    return ResponsiveInfoRow(page, label, value_control, label_width=190)
+    return responsive_info_row(page, label, value_control, label_width=190)
 
 
 def _cell(

@@ -37,7 +37,7 @@ from core.theme import (
 )
 
 
-def AppShell(page: ft.Page, content: ft.Control, title: str = "") -> ft.Control:
+def app_shell(page: ft.Page, content: ft.Control, title: str = "") -> ft.Control:
     compact_sidebar = is_sidebar_collapsed(page)
 
     return ft.Container(

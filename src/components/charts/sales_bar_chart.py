@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import BORDER_RADIUS_MD, SPACING_SM, theme_color
 
 
-def SalesBarChart(data: list[dict]) -> ft.Control:
+def sales_bar_chart(data: list[dict]) -> ft.Control:
     if not data:
         return _empty_chart("Sem vendas no periodo.")
 

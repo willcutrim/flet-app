@@ -1,12 +1,12 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
 from components.feedback.toast_message import show_toast
-from components.fields.search_field import SearchField
-from components.layout.page_container import ResponsiveFieldRow
-from components.layout.page_header import PageHeader
+from components.fields.search_field import search_field
+from components.layout.page_container import responsive_field_row
+from components.layout.page_header import page_header
 from core.routes import CASH_REGISTER_ROUTE, SALES_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -27,7 +27,7 @@ PAYMENT_METHODS = ["Pix", "Dinheiro", "Cartao", "Boleto"]
 NO_CUSTOMER = "Cliente nao informado"
 
 
-def PdvScreen(page: ft.Page) -> ft.Control:
+def pdv_screen(page: ft.Page) -> ft.Control:
     operator_name = _operator_name()
     customer_field = _customer_dropdown()
     payment_field = _payment_dropdown()
@@ -60,7 +60,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
 
         if not filtered_products:
             product_list.controls.append(
-                EmptyState(
+                empty_state(
                     title="Nenhum produto encontrado",
                     message="Tente buscar por outro nome.",
                 )
@@ -75,7 +75,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
 
         if not cart_state.items:
             cart_list.controls.append(
-                EmptyState(
+                empty_state(
                     title="Carrinho vazio",
                     message="Adicione produtos para iniciar a venda.",
                 )
@@ -169,7 +169,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
     actions_row.controls = [
         ft.Container(
             col={"xs": 12, "sm": 6},
-            content=PrimaryButton(
+            content=primary_button(
                 "Finalizar venda",
                 on_click=finish_sale,
             ),
@@ -200,7 +200,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
         expand=True,
         spacing=24,
         controls=[
-            PageHeader(
+            page_header(
                 title="PDV",
                 subtitle="Busque produtos, monte o carrinho e finalize a venda.",
                 actions=[
@@ -222,7 +222,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                 controls=[
                     ft.Container(
                         col={"xs": 12, "xl": 8},
-                        content=SectionCard(
+                        content=section_card(
                             title="Produtos",
                             subtitle="Adicione itens ao carrinho rapidamente.",
                             content=[
@@ -231,8 +231,8 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                                     size=13,
                                     color=theme_color("text_muted"),
                                 ),
-                                ResponsiveFieldRow(page, customer_field, payment_field),
-                                SearchField(
+                                responsive_field_row(page, customer_field, payment_field),
+                                search_field(
                                     hint_text="Buscar produto...",
                                     on_change=handle_search,
                                 ),
@@ -242,7 +242,7 @@ def PdvScreen(page: ft.Page) -> ft.Control:
                     ),
                     ft.Container(
                         col={"xs": 12, "xl": 4},
-                        content=SectionCard(
+                        content=section_card(
                             title="Carrinho",
                             subtitle="Itens desta venda.",
                             content=[

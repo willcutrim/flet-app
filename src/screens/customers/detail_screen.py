@@ -1,21 +1,21 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
-from components.layout.page_container import ResponsiveInfoRow
-from components.layout.page_header import PageHeader
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
+from components.layout.page_container import responsive_info_row
+from components.layout.page_header import page_header
 from core.routes import CUSTOMER_EDIT_ROUTE, CUSTOMERS_ROUTE, navigate
 from core.theme import theme_color
 from models.dto.customer_dto import CustomerDTO
 
 
-def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Control:
+def customer_detail_screen(page: ft.Page, customer: CustomerDTO | None) -> ft.Control:
     if customer is None:
-        return EmptyState(
+        return empty_state(
             title="Cliente nao encontrado",
             message="Volte para a lista e selecione um cliente valido.",
-            action=PrimaryButton(
+            action=primary_button(
                 "Voltar para clientes",
                 on_click=lambda _: navigate(page, CUSTOMERS_ROUTE),
             ),
@@ -25,7 +25,7 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title=customer.name,
                 subtitle="Detalhes do cliente cadastrado.",
                 actions=[
@@ -34,7 +34,7 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
                         color=theme_color("text_primary"),
                         on_click=lambda _: navigate(page, CUSTOMERS_ROUTE),
                     ),
-                    PrimaryButton(
+                    primary_button(
                         "Editar cliente",
                         icon=ft.Icons.EDIT,
                         on_click=lambda _: navigate(
@@ -43,7 +43,7 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
                     ),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Dados do cliente",
                 content=[
                     _info_row(page, "Telefone", customer.phone),
@@ -53,7 +53,7 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
                     _info_row(page, "Status", "Ativo" if customer.active else "Inativo"),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Observacoes",
                 content=ft.Text(
                     customer.notes or "Sem observacoes cadastradas.",
@@ -66,7 +66,7 @@ def CustomerDetailScreen(page: ft.Page, customer: CustomerDTO | None) -> ft.Cont
 
 
 def _info_row(page: ft.Page, label: str, value: str) -> ft.Control:
-    return ResponsiveInfoRow(
+    return responsive_info_row(
         page,
         label,
         ft.Text(

@@ -7,7 +7,7 @@ from core.theme import (
 )
 
 
-def ResponsiveFieldRow(
+def responsive_field_row(
     page: ft.Page,
     *controls: ft.Control,
     spacing: int = SPACING_MD,
@@ -24,7 +24,7 @@ def ResponsiveFieldRow(
     )
 
 
-def ResponsiveActionRow(
+def responsive_action_row(
     page: ft.Page,
     *controls: ft.Control,
     alignment: ft.MainAxisAlignment = ft.MainAxisAlignment.END,
@@ -41,7 +41,7 @@ def ResponsiveActionRow(
     )
 
 
-def ResponsiveInfoRow(
+def responsive_info_row(
     page: ft.Page,
     label: str,
     value_control: ft.Control,

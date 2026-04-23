@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import theme_color
 
 
-def PageHeader(
+def page_header(
     title: str,
     subtitle: str | None = None,
     actions: list[ft.Control] | None = None,

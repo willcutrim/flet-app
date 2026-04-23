@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import viewport_width
 
 
-def DataTableViewport(
+def data_table_viewport(
     page: ft.Page,
     content: ft.Control,
     min_width: int = 960,

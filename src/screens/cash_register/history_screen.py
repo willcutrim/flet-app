@@ -1,11 +1,11 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
-from components.layout.page_header import PageHeader
-from components.layout.page_container import ResponsiveActionRow, ResponsiveFieldRow
-from components.tables.data_table import DataTableViewport
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
+from components.layout.page_header import page_header
+from components.layout.page_container import responsive_action_row, responsive_field_row
+from components.tables.data_table import data_table_viewport
 from core.routes import CASH_REGISTER_DETAIL_ROUTE, CASH_REGISTER_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -14,7 +14,7 @@ from core.theme import (
 from state.cash_register_state import CashRegister, cash_register_state
 
 
-def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
+def cash_register_history_screen(page: ft.Page) -> ft.Control:
     operator_field = _text_field("Operador")
     start_date_field = _date_field("Data inicial", page)
     end_date_field = _date_field("Data final", page)
@@ -33,7 +33,7 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
 
         if not registers:
             register_rows.controls.append(
-                EmptyState(
+                empty_state(
                     title="Nenhum caixa encontrado",
                     message="Ajuste os filtros para consultar outro periodo ou operador.",
                 )
@@ -63,7 +63,7 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Historico de caixa",
                 subtitle="Consulte caixas abertos e fechados por operador, periodo e status.",
                 actions=[
@@ -75,17 +75,17 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
                     )
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Filtros",
                 content=[
-                    ResponsiveFieldRow(
+                    responsive_field_row(
                         page,
                         operator_field,
                         start_date_field,
                         end_date_field,
                         status_field,
                     ),
-                    ResponsiveActionRow(
+                    responsive_action_row(
                         page,
                         ft.Button(
                             content="Limpar",
@@ -93,7 +93,7 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
                             color=theme_color("text_primary"),
                             on_click=clear_filters,
                         ),
-                        PrimaryButton(
+                        primary_button(
                             "Filtrar",
                             icon=ft.Icons.FILTER_ALT,
                             on_click=handle_filter,
@@ -101,10 +101,10 @@ def CashRegisterHistoryScreen(page: ft.Page) -> ft.Control:
                     ),
                 ],
             ),
-            SectionCard(
+            section_card(
                 title="Caixas registrados",
                 subtitle="Historico carregado da API. Fallback local temporario se a API estiver indisponivel.",
-                content=DataTableViewport(page, register_rows, min_width=1080),
+                content=data_table_viewport(page, register_rows, min_width=1080),
             ),
         ],
     )

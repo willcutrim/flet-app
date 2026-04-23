@@ -299,11 +299,8 @@ class CashRegisterState:
     def get_detail_summary(self, cash_register: CashRegister) -> dict:
         from state.sales_state import sales_state
 
-        sales = [
-            sale
-            for sale in sales_state.sales
-            if str(sale.cash_register_code) in (str(cash_register.code), str(cash_register.id))
-        ]
+        sales_state.load_sales()
+        sales = self._linked_sales(cash_register, sales_state.sales)
         completed_sales = [sale for sale in sales if sale.status == "concluida"]
         canceled_sales = [sale for sale in sales if sale.status == "cancelada"]
         payment_totals = {}
@@ -314,6 +311,21 @@ class CashRegisterState:
             )
 
         summary = self.get_summary(cash_register)
+        if sales:
+            total_sold = sum(sale.total for sale in completed_sales)
+            sales_count = len(completed_sales)
+            final_amount = cash_register.initial_amount + total_sold
+            amount_reported = cash_register.amount_reported
+            summary = {
+                "initial_amount": cash_register.initial_amount,
+                "total_sold": total_sold,
+                "sales_count": sales_count,
+                "final_amount": final_amount,
+                "amount_reported": amount_reported,
+                "difference": (amount_reported - final_amount)
+                if amount_reported is not None
+                else 0,
+            }
 
         return {
             **summary,
@@ -346,6 +358,14 @@ class CashRegisterState:
                 return
 
         self.history.append(cash_register)
+
+    def _linked_sales(self, cash_register: CashRegister, sales: list) -> list:
+        identifiers = {str(cash_register.id), str(cash_register.code)}
+        return [
+            sale
+            for sale in sales
+            if str(sale.cash_register_code) in identifiers
+        ]
 
 
 def _cash_register_from_api(data: dict) -> CashRegister:

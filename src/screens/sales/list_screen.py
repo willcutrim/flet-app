@@ -1,12 +1,12 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.cards.stat_card import StatCard
-from components.feedback.empty_state import EmptyState
-from components.fields.search_field import SearchField
-from components.layout.page_header import PageHeader
-from components.tables.data_table import DataTableViewport
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.cards.stat_card import stat_card
+from components.feedback.empty_state import empty_state
+from components.fields.search_field import search_field
+from components.layout.page_header import page_header
+from components.tables.data_table import data_table_viewport
 from core.routes import SALE_DETAIL_ROUTE, SALES_PDV_ROUTE, SALES_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -18,7 +18,7 @@ from core.permissions import can_cancel_sale
 from state.sales_state import sales_state
 
 
-def SaleListScreen(page: ft.Page) -> ft.Control:
+def sale_list_screen(page: ft.Page) -> ft.Control:
     sale_rows = ft.Column(spacing=8)
     metrics_row = ft.ResponsiveRow(spacing=16, run_spacing=16)
 
@@ -28,7 +28,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
         metrics_row.controls = [
             ft.Container(
                 col={"xs": 12, "sm": 6, "xl": 3},
-                content=StatCard(
+                content=stat_card(
                     "Vendas",
                     str(metrics["sales_count"]),
                     "Vendas concluidas",
@@ -37,7 +37,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
             ),
             ft.Container(
                 col={"xs": 12, "sm": 6, "xl": 3},
-                content=StatCard(
+                content=stat_card(
                     "Total vendido",
                     _format_money(metrics["total_sold"]),
                     "Vendas concluidas",
@@ -46,7 +46,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
             ),
             ft.Container(
                 col={"xs": 12, "sm": 6, "xl": 3},
-                content=StatCard(
+                content=stat_card(
                     "Ticket medio",
                     _format_money(metrics["average_ticket"]),
                     "Media por venda",
@@ -55,7 +55,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
             ),
             ft.Container(
                 col={"xs": 12, "sm": 6, "xl": 3},
-                content=StatCard(
+                content=stat_card(
                     "Canceladas",
                     str(metrics["canceled"]),
                     "Vendas canceladas",
@@ -68,7 +68,7 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
 
         if not filtered_sales:
             sale_rows.controls.append(
-                EmptyState(
+                empty_state(
                     title="Nenhuma venda encontrada",
                     message="Tente buscar por codigo, cliente, operador, pagamento ou status.",
                 )
@@ -90,11 +90,11 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Vendas",
                 subtitle="Acompanhe vendas registradas na API e seus status.",
                 actions=[
-                    PrimaryButton(
+                    primary_button(
                         "Abrir PDV",
                         icon=ft.Icons.SHOPPING_CART,
                         on_click=lambda _: navigate(page, SALES_PDV_ROUTE),
@@ -102,14 +102,14 @@ def SaleListScreen(page: ft.Page) -> ft.Control:
                 ],
             ),
             metrics_row,
-            SearchField(
+            search_field(
                 hint_text="Buscar por codigo, cliente, operador, pagamento ou status...",
                 on_change=handle_search,
             ),
-            SectionCard(
+            section_card(
                 title="Lista de vendas",
                 subtitle="Historico comercial carregado da API.",
-                content=DataTableViewport(page, sale_rows, min_width=1080),
+                content=data_table_viewport(page, sale_rows, min_width=1080),
             ),
         ],
     )

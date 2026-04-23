@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import BORDER_RADIUS_MD, theme_color
 
 
-def RecentSalesTable(sales: list[dict]) -> ft.Control:
+def recent_sales_table(sales: list[dict]) -> ft.Control:
     if not sales:
         return _empty("Nenhuma venda recente.")
 

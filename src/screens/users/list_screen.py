@@ -1,12 +1,12 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
 from components.feedback.toast_message import show_toast
-from components.fields.search_field import SearchField
-from components.layout.page_header import PageHeader
-from components.tables.data_table import DataTableViewport
+from components.fields.search_field import search_field
+from components.layout.page_header import page_header
+from components.tables.data_table import data_table_viewport
 from core.routes import USER_DETAIL_ROUTE, USER_EDIT_ROUTE, USER_FORM_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -16,7 +16,7 @@ from models.dto.user_dto import UserDTO
 from state.user_state import user_state
 
 
-def UserListScreen(page: ft.Page) -> ft.Control:
+def user_list_screen(page: ft.Page) -> ft.Control:
     user_rows = ft.Column(spacing=8)
 
     def refresh_users(search_term: str = ""):
@@ -26,7 +26,7 @@ def UserListScreen(page: ft.Page) -> ft.Control:
 
         if not filtered_users:
             user_rows.controls.append(
-                EmptyState(
+                empty_state(
                     title="Nenhum usuario encontrado",
                     message="Tente buscar por nome, email, telefone ou perfil.",
                 )
@@ -48,25 +48,25 @@ def UserListScreen(page: ft.Page) -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Usuarios",
                 subtitle="Gerencie usuarios da loja e seus perfis de acesso.",
                 actions=[
-                    PrimaryButton(
+                    primary_button(
                         "Novo usuario",
                         icon=ft.Icons.ADD,
                         on_click=lambda _: navigate(page, USER_FORM_ROUTE),
                     ),
                 ],
             ),
-            SearchField(
+            search_field(
                 hint_text="Buscar por nome, email, telefone ou perfil...",
                 on_change=handle_search,
             ),
-            SectionCard(
+            section_card(
                 title="Lista de usuarios",
                 subtitle="Usuarios carregados da API conforme permissao do perfil.",
-                content=DataTableViewport(page, user_rows, min_width=980),
+                content=data_table_viewport(page, user_rows, min_width=980),
             ),
         ],
     )

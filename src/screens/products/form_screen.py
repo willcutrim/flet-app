@@ -1,10 +1,10 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
 from components.feedback.toast_message import show_toast
-from components.layout.page_container import ResponsiveActionRow, ResponsiveFieldRow
-from components.layout.page_header import PageHeader
+from components.layout.page_container import responsive_action_row, responsive_field_row
+from components.layout.page_header import page_header
 from core.routes import PRODUCTS_ROUTE, navigate
 from core.theme import (
     theme_color,
@@ -14,7 +14,7 @@ from models.dto.product_dto import ProductDTO
 from state.product_state import product_state
 
 
-def ProductFormScreen(page: ft.Page, product: ProductDTO | None = None) -> ft.Control:
+def product_form_screen(page: ft.Page, product: ProductDTO | None = None) -> ft.Control:
     is_editing = product is not None
     name_field = _text_field("Nome do produto *", value=product.name if product else "")
     description_field = _text_field(
@@ -101,7 +101,7 @@ def ProductFormScreen(page: ft.Page, product: ProductDTO | None = None) -> ft.Co
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Editar produto" if is_editing else "Novo produto",
                 subtitle=(
                     "Atualize os dados do produto."
@@ -109,15 +109,15 @@ def ProductFormScreen(page: ft.Page, product: ProductDTO | None = None) -> ft.Co
                     else "Cadastre os dados basicos do produto para venda."
                 ),
             ),
-            SectionCard(
+            section_card(
                 title="Dados do produto",
                 subtitle="Campos marcados com * sao obrigatorios.",
                 content=[
-                    ResponsiveFieldRow(page, name_field, sku_field),
+                    responsive_field_row(page, name_field, sku_field),
                     description_field,
-                    ResponsiveFieldRow(page, category_field, unit_field),
-                    ResponsiveFieldRow(page, sale_price_field, cost_price_field),
-                    ResponsiveFieldRow(page, initial_stock_field, active_switch),
+                    responsive_field_row(page, category_field, unit_field),
+                    responsive_field_row(page, sale_price_field, cost_price_field),
+                    responsive_field_row(page, initial_stock_field, active_switch),
                     status_text,
                     _actions(
                         page,
@@ -181,7 +181,7 @@ def _integer_field(label: str, page: ft.Page) -> ft.TextField:
 
 
 def _actions(page: ft.Page, on_save, on_cancel) -> ft.Control:
-    return ResponsiveActionRow(
+    return responsive_action_row(
         page,
         ft.Button(
             content="Cancelar",
@@ -192,7 +192,7 @@ def _actions(page: ft.Page, on_save, on_cancel) -> ft.Control:
             ),
             on_click=on_cancel,
         ),
-        PrimaryButton("Salvar produto", icon=ft.Icons.SAVE, on_click=on_save),
+        primary_button("Salvar produto", icon=ft.Icons.SAVE, on_click=on_save),
     )
 
 

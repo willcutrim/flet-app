@@ -3,7 +3,7 @@ import flet as ft
 from core.theme import theme_color
 
 
-def EmptyState(
+def empty_state(
     title: str,
     message: str | None = None,
     action: ft.Control | None = None,

@@ -7,7 +7,7 @@ from core.theme import (
 )
 
 
-def SectionCard(
+def section_card(
     content: ft.Control | list[ft.Control],
     title: str | None = None,
     subtitle: str | None = None,

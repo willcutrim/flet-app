@@ -7,7 +7,7 @@ from core.theme import (
 )
 
 
-def StatCard(
+def stat_card(
     title: str,
     value: str,
     description: str | None = None,

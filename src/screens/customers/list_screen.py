@@ -1,12 +1,12 @@
 import flet as ft
 
-from components.buttons.primary_button import PrimaryButton
-from components.cards.section_card import SectionCard
-from components.feedback.empty_state import EmptyState
+from components.buttons.primary_button import primary_button
+from components.cards.section_card import section_card
+from components.feedback.empty_state import empty_state
 from components.feedback.toast_message import show_toast
-from components.fields.search_field import SearchField
-from components.layout.page_header import PageHeader
-from components.tables.data_table import DataTableViewport
+from components.fields.search_field import search_field
+from components.layout.page_header import page_header
+from components.tables.data_table import data_table_viewport
 from core.routes import (
     CUSTOMER_DETAIL_ROUTE,
     CUSTOMER_EDIT_ROUTE,
@@ -21,7 +21,7 @@ from models.dto.customer_dto import CustomerDTO
 from state.customer_state import customer_state
 
 
-def CustomerListScreen(page: ft.Page) -> ft.Control:
+def customer_list_screen(page: ft.Page) -> ft.Control:
     customer_rows = ft.Column(spacing=8)
 
     def refresh_customers(search_term: str = ""):
@@ -31,7 +31,7 @@ def CustomerListScreen(page: ft.Page) -> ft.Control:
 
         if not filtered_customers:
             customer_rows.controls.append(
-                EmptyState(
+                empty_state(
                     title="Nenhum cliente encontrado",
                     message="Tente buscar por nome, telefone ou email.",
                 )
@@ -53,25 +53,25 @@ def CustomerListScreen(page: ft.Page) -> ft.Control:
         spacing=24,
         scroll=ft.ScrollMode.AUTO,
         controls=[
-            PageHeader(
+            page_header(
                 title="Clientes",
                 subtitle="Consulte e organize os clientes da loja.",
                 actions=[
-                    PrimaryButton(
+                    primary_button(
                         "Novo cliente",
                         icon=ft.Icons.ADD,
                         on_click=lambda _: navigate(page, CUSTOMER_FORM_ROUTE),
                     ),
                 ],
             ),
-            SearchField(
+            search_field(
                 hint_text="Buscar por nome, telefone ou email...",
                 on_change=handle_search,
             ),
-            SectionCard(
+            section_card(
                 title="Lista de clientes",
                 subtitle="Clientes carregados da API. Fallback local temporario se a API estiver indisponivel.",
-                content=DataTableViewport(page, customer_rows, min_width=960),
+                content=data_table_viewport(page, customer_rows, min_width=960),
             ),
         ],
     )

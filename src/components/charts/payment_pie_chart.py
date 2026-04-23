@@ -15,7 +15,7 @@ CHART_COLORS = [
 ]
 
 
-def PaymentPieChart(data: list[dict]) -> ft.Control:
+def payment_pie_chart(data: list[dict]) -> ft.Control:
     total = sum(_chart_value(item) for item in data)
     if not data or total <= 0:
         return _empty_chart("Sem pagamentos no periodo.")
